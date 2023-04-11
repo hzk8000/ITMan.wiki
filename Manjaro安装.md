@@ -32,18 +32,15 @@ netctl restart aaa
 ```shell
 vim /etc/pacman.conf
 
-
 # 参考 https://github.com/archlinuxcn/mirrorlist-repo
-# SJTUG 软件源镜像服务 (ipv4, https)
-## Added: 2018-05-21
 
+# SJTUG 软件源镜像服务 (ipv4, https) Added: 2018-05-21
 [archlinuxcn]
 Server = https://mirrors.sjtug.sjtu.edu.cn/archlinux-cn/$arch
-# 腾讯云 (ipv4, https)
-## Added: 2018-11-23
-
+# 腾讯云 (ipv4, https) Added: 2018-11-23
 [archlinuxcn]
 Server = https://mirrors.cloud.tencent.com/archlinuxcn/$arch
+
 # 配置包管理器镜像源
 sudo pacman-mirrors -c China -m rank # 更改源，在跳出的对话框里选择想要的源
 echo -e "\n[archlinuxcn]\nSigLevel = TrustAll\nServer = [https://mirrors.cloud.tencent.com/archlinuxcn/\$arch\n](https://mirrors.cloud.tencent.com/archlinuxcn/$arch/n)" | sudo tee -a /etc/pacman.conf
@@ -80,20 +77,25 @@ sudo pacman -S sshd
 ```
 
 
-XRDP安装
+### XRDP安装
+```shell
 pacman -S xrdp
 yay -S xorgxrdp
 systemctl enable xrdp xrdp-sesman --now
 echo "allowed_users=anybody" | sudo tee /etc/X11/Xwrapper.config
+```
 
-共享宿主机文件夹
+### 共享宿主机文件夹
+```shell
+# by https://forum.manjaro.org/t/howto-enabling-shared-folders-on-manjaro-guest-with-vmware-fusion/114060
 sudo pacman -S open-vm-tools
 sudo systemctl start vmtoolsd.service
 sudo systemctl start vmware-vmblock-fuse.service
 sudo systemctl enable vmtoolsd.service
 sudo systemctl enable vmware-vmblock-fuse.service
 /usr/bin/vmhgfs-fuse -o auto_unmount,allow_other .host:/ /home/dat4
-来自 <https://forum.manjaro.org/t/howto-enabling-shared-folders-on-manjaro-guest-with-vmware-fusion/114060> 
+```
 
-vmare设置（尤其使用非SSD磁盘）
+### 其他优化
+-- vmare设置（尤其使用非SSD磁盘）
 [Boost VMWare Performance by disabling vmem files.](https://gist.github.com/extremecoders-re/cf8d829c108d58bfbb2e3c1f4121d7e1)
